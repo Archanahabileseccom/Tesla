@@ -132,11 +132,14 @@ function Navbar() {
     const [searchOpen, setSearchOpen] = useState(false);
     const location = useLocation();
     const desktopNavRef = useRef(null);
-    const patentMenuHovered = useRef(false);
-    const patentMenuDismissed = useRef(false);
 
     const toggleDropdown = (name) => {
-        setActiveDropdown((previous) => (previous === name ? null : name));
+        const isClosing = activeDropdown === name;
+        setActiveDropdown(isClosing ? null : name);
+        if (isClosing && name === "Intellectual Property") {
+            setExpandedPatentTypes(false);
+            setExpandedPatentServices(false);
+        }
     };
 
     const closeMenu = () => {
@@ -295,19 +298,6 @@ function Navbar() {
                         <div
                             className="navbar-group"
                             key={item.label}
-                            onMouseEnter={item.label === "Intellectual Property" ? () => {
-                                patentMenuHovered.current = true;
-                                if (!patentMenuDismissed.current) {
-                                    setActiveDropdown(item.label);
-                                }
-                            } : item.label === "Our Clients" ? () => setActiveDropdown(item.label) : undefined}
-                            onMouseLeave={item.label === "Intellectual Property" ? () => {
-                                patentMenuHovered.current = false;
-                                patentMenuDismissed.current = false;
-                                setActiveDropdown(null);
-                                setExpandedPatentTypes(false);
-                                setExpandedPatentServices(false);
-                            } : item.label === "Our Clients" ? () => setActiveDropdown(null) : undefined}
                         >
                             {item.label === "Our Clients" ? (
                                 <button
@@ -315,7 +305,7 @@ function Navbar() {
                                     type="button"
                                     aria-expanded={activeDropdown === item.label}
                                     aria-controls="navbar-clients-menu"
-                                    onClick={() => setActiveDropdown(item.label)}
+                                    onClick={() => toggleDropdown(item.label)}
                                 >
                                     {item.label}
                                     <ChevronDown size={14} className={`navbar-chevron ${activeDropdown === item.label ? "is-open" : ""}`} />
@@ -332,19 +322,7 @@ function Navbar() {
                                         aria-label={`Toggle ${item.label} menu`}
                                         aria-controls={item.label === "Intellectual Property" ? "navbar-intellectual-property-menu" : undefined}
                                         aria-expanded={activeDropdown === item.label}
-                                        onClick={() => {
-                                            if (item.label === "Intellectual Property" && patentMenuHovered.current) {
-                                                const shouldOpen = activeDropdown !== item.label;
-                                                patentMenuDismissed.current = !shouldOpen;
-                                                setActiveDropdown(shouldOpen ? item.label : null);
-                                                if (!shouldOpen) {
-                                                    setExpandedPatentTypes(false);
-                                                    setExpandedPatentServices(false);
-                                                }
-                                            } else {
-                                                toggleDropdown(item.label);
-                                            }
-                                        }}
+                                        onClick={() => toggleDropdown(item.label)}
                                     >
                                         <ChevronDown size={15} className={`navbar-chevron ${activeDropdown === item.label ? "is-open" : ""}`} />
                                     </button>}
@@ -479,14 +457,7 @@ function Navbar() {
                                     ) : (
                                         <Link className="navbar-mobile-link" to={item.path} onClick={closeMenu}>{item.label}</Link>
                                     )}
-                                    {item.items && item.label !== "Our Clients" && <button className="navbar-mobile-arrow" type="button" aria-label={`Toggle ${item.label} menu`} aria-expanded={activeDropdown === item.label} onClick={() => {
-                                        const isClosing = activeDropdown === item.label;
-                                        toggleDropdown(item.label);
-                                        if (isClosing) {
-                                            setExpandedPatentTypes(false);
-                                            setExpandedPatentServices(false);
-                                        }
-                                    }}><ChevronDown size={19} className={`navbar-chevron ${activeDropdown === item.label ? "is-open" : ""}`} /></button>}
+                                    {item.items && item.label !== "Our Clients" && <button className="navbar-mobile-arrow" type="button" aria-label={`Toggle ${item.label} menu`} aria-expanded={activeDropdown === item.label} onClick={() => toggleDropdown(item.label)}><ChevronDown size={19} className={`navbar-chevron ${activeDropdown === item.label ? "is-open" : ""}`} /></button>}
                                 </div>
                                 {item.items && activeDropdown === item.label && (
                                     <div className="navbar-mobile-submenu" id={item.label === "Our Clients" ? "navbar-mobile-clients-menu" : undefined}>

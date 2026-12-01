@@ -1,5 +1,5 @@
 .section-title {
-  margin-bottom: 50px;
+  margin-bottom: var(--site-section-space-compact);
 }
 
 .section-title-left {

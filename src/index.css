@@ -14,6 +14,16 @@
    HTML / BODY
 ========================================= */
 
+:root {
+  --site-content-max: 1200px;
+  --site-page-gutter: clamp(16px, 3vw, 48px);
+  --site-section-space: clamp(56px, 6vw, 88px);
+  --site-section-space-compact: clamp(40px, 4.5vw, 64px);
+  --site-grid-gap: clamp(16px, 2vw, 24px);
+  --site-card-padding: clamp(20px, 2vw, 28px);
+  --site-card-image-ratio: 3 / 2;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
@@ -206,38 +216,25 @@ select:focus-visible {
 ========================================= */
 
 .container {
-  width: 100%;
-  max-width: 1400px;
+  width: min(
+    calc(100% - var(--site-page-gutter) - var(--site-page-gutter)),
+    var(--site-content-max)
+  );
+  max-width: var(--site-content-max);
   margin: 0 auto;
-  padding-left: 40px;
-  padding-right: 40px;
+  padding-inline: 0;
+}
+
+.stat-card-grid {
+  padding: var(--site-grid-gap);
 }
 
 /* =========================================
    RESPONSIVE
 ========================================= */
 
-@media (max-width: 1024px) {
-  .container {
-    padding-left: 30px;
-    padding-right: 30px;
-  }
-}
-
 @media (max-width: 768px) {
-  .container {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
   body {
     font-size: 15px;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding-left: 16px;
-    padding-right: 16px;
   }
 }

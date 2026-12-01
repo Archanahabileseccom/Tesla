@@ -43,10 +43,13 @@ const Footer = () => {
         .footer-container {
           position: relative;
           z-index: 2;
-          width: 100%;
-          max-width: 1250px;
+          width: min(
+            calc(100% - var(--site-page-gutter) - var(--site-page-gutter)),
+            var(--site-content-max)
+          );
+          max-width: var(--site-content-max);
           margin: 0 auto;
-          padding: 65px 45px 0;
+          padding: var(--site-section-space-compact) 0 0;
           box-sizing: border-box;
         }
 
@@ -57,8 +60,8 @@ const Footer = () => {
             1fr
             1fr
             0.9fr;
-          gap: 64px;
-          padding-bottom: 120px;
+          gap: var(--site-section-space-compact);
+          padding-bottom: var(--site-section-space-compact);
         }
 
         /* =========================
@@ -175,12 +178,14 @@ const Footer = () => {
         ========================= */
 
         .footer-bottom {
-          min-height: 65px;
           display: flex;
           align-items: center;
-          justify-content: flex-start;
+          justify-content: space-between;
+          min-height: 78px;
+          padding: 18px 190px 18px 0;
+          box-sizing: border-box;
           border-top: 1px solid rgba(255, 255, 255, 0.16);
-          gap: 20px;
+          gap: 12px 24px;
         }
 
         .footer-copyright,
@@ -190,12 +195,16 @@ const Footer = () => {
         }
 
         .footer-copyright {
+          flex: 1 1 auto;
           color: rgba(255, 255, 255, 0.72);
         }
 
         .footer-tagline {
+          flex: 0 0 auto;
+          margin-left: auto;
           color: rgba(255, 255, 255, 0.82);
           white-space: nowrap;
+          text-align: right;
         }
 
         /* =========================
@@ -227,10 +236,6 @@ const Footer = () => {
             height: 62px;
           }
 
-          .footer-container {
-            padding: 50px 25px 0;
-          }
-
           .footer-grid {
             grid-template-columns: 1fr 1fr;
             gap: 40px 25px;
@@ -242,26 +247,26 @@ const Footer = () => {
 
           .footer-bottom {
             flex-direction: column;
-            align-items: flex-start;
+            align-items: stretch;
             justify-content: center;
-            padding: 20px 0;
+            padding: 18px 82px 18px 0;
+            gap: 8px;
           }
 
           .footer-copyright,
+          
           .footer-tagline {
-            max-width: calc(100% - 100px);
+            max-width: 100%;
           }
 
           .footer-tagline {
+            align-self: flex-end;
             white-space: normal;
+            text-align: right;
           }
         }
 
         @media (max-width: 480px) {
-          .footer-container {
-            padding: 45px 20px 0;
-          }
-
           .footer-grid {
             grid-template-columns: 1fr;
             gap: 35px;

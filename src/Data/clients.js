@@ -2,7 +2,7 @@ const clients = [
   {
     slug: "universities",
     label: "Universities",
-    heading: "Top 10 Universities in Tamil Nadu",
+    heading: "Top 10 Universities in TamilNadu",
     subtitle: "NIRF 2025 · University category",
     heroSubtitle: "Connecting academic excellence with innovation and intellectual property.",
     heroImage: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=85",
@@ -37,8 +37,8 @@ const clients = [
   {
     slug: "engineering-colleges",
     label: "Engineering Colleges",
-    heading: "Engineering Colleges in Tamil Nadu",
-    subtitle: "NIRF 2025 · Engineering · Tamil Nadu",
+    heading: "Engineering Colleges in TamilNadu",
+    subtitle: "NIRF 2025 · Engineering · TamilNadu",
     heroSubtitle: "Engineering education, research and invention at the heart of tomorrow's technology.",
     heroImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2000&q=85",
     heroImageSmall: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80",
@@ -176,7 +176,7 @@ const clients = [
   {
     slug: "ev-companies",
     label: "EV Companies",
-    heading: "Top EV Companies in Tamil Nadu",
+    heading: "Top EV Companies in TamilNadu",
     subtitle: "Electric Vehicle Capital of India · Tamil Nadu",
     heroSubtitle: "Driving innovation across electric mobility, manufacturing and clean transportation.",
     heroImage: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=2000&q=85",

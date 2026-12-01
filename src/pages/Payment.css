@@ -4,7 +4,7 @@
   place-items: center;
   padding: 72px 24px;
   background:
-    radial-gradient(circle at 15% 15%, rgba(86, 164, 255, 0.12), transparent 32%),
+   radial-gradient(circle at 15% 15%, rgba(86, 164, 255, 0.12), transparent 32%),
     #f4f7fc;
 }
 

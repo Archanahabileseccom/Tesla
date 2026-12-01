@@ -1,0 +1,50 @@
+.flip-card {
+	min-width: 0;
+}
+
+.flip-card-inner {
+	position: relative;
+	width: 100%;
+	height: auto;
+}
+
+.flip-card-face {
+	min-width: 0;
+}
+
+.flip-card-front {
+	position: relative;
+	height: auto;
+	transition: box-shadow 250ms ease;
+}
+
+.flip-card:hover .flip-card-front {
+	box-shadow: 0 12px 28px rgb(15 35 55 / 10%);
+}
+
+.flip-card-details {
+	color: #4b5968;
+	font-size: 15px;
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+}
+
+.flip-card-details p + p,
+.flip-card-details ul {
+	margin-top: 12px;
+}
+
+.flip-card-details ul {
+	padding-left: 20px;
+	list-style: disc;
+}
+
+.flip-card-details li + li {
+	margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+	.flip-card-details {
+		font-size: 14px;
+	}
+}

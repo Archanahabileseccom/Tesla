@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { ClipboardCheck, Search, ShieldCheck, TrendingUp } from "lucide-react";
 import patentServices from "../Data/patentServices";
 import patentTypes from "../Data/patentTypes";
+import FlipCard from "../components/Cards/FlipCard";
 
 const tabs = [
 	{ id: "strategy", label: "IP Strategy" },
@@ -81,7 +83,7 @@ const experienceStats = [
 	{
 		number: "15+",
 		title: "Years of experience",
-		text: "Practical perspective for complex business and IP decisions.",
+		text: "More than 15 years of perspective informs IP strategy, protection, portfolio management and commercialization, with recommendations grounded in your business priorities.",
 		image:
 			"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85",
 		alt: "Colleagues collaborating around a table",
@@ -89,7 +91,7 @@ const experienceStats = [
 	{
 		number: "25+",
 		title: "Industries supported",
-		text: "Advice shaped around the realities of different sectors.",
+		text: "Experience across 25+ industries helps shape IP recommendations around sector-specific technologies, markets and business needs.",
 		image:
 			"https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=85",
 		alt: "Modern industrial manufacturing equipment",
@@ -97,7 +99,7 @@ const experienceStats = [
 	{
 		number: "100+",
 		title: "Projects and engagements",
-		text: "Focused support from early ideas through execution.",
+		text: "Support across 100+ projects and engagements can span early IP identification, filing strategy, portfolio review and commercial transactions.",
 		image:
 			"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85",
 		alt: "Team reviewing plans and project documents",
@@ -105,7 +107,7 @@ const experienceStats = [
 	{
 		number: "12+",
 		title: "Markets and regions",
-		text: "A broad outlook for organizations working across borders.",
+		text: "Experience across 12+ markets and regions informs cross-border IP planning, including territory selection and market-specific protection priorities.",
 		image:
 			"https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=85",
 		alt: "Map representing international markets",
@@ -348,7 +350,10 @@ const basePages = {
 			{
 				number: "01",
 				title: "Identify",
-				text: "Map inventions, brands, designs, know how and ownership across your organization.",
+				detailHeading: "Understand what you own",
+				detail:
+					"Build a practical view of the intellectual property across your organization: inventions, brands, designs, software, content, confidential know-how and ownership records. Review how each asset supports your products and business goals, identify gaps or risks, and prioritize what needs attention first.",
+				icon: Search,
 				image:
 					"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85",
 				alt: "Business team identifying priorities in a project review",
@@ -356,7 +361,10 @@ const basePages = {
 			{
 				number: "02",
 				title: "Protect",
-				text: "Select appropriate protection options in context of use, timing and market plans.",
+				detailHeading: "Choose protection with purpose",
+				detail:
+					"Match each asset with a suitable protection approach, considering its use, commercial value, disclosure history, timing and target markets. Options may include patents, designs, trademarks, copyright, confidentiality measures or a combination. Plan early enough to address relevant filing requirements and preserve available options.",
+				icon: ShieldCheck,
 				image:
 					"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85",
 				alt: "Documents being reviewed as part of a protection plan",
@@ -364,7 +372,10 @@ const basePages = {
 			{
 				number: "03",
 				title: "Manage",
-				text: "Establish clear processes for ownership, records, decisions and ongoing review.",
+				detailHeading: "Keep ownership and decisions clear",
+				detail:
+					"Set clear processes for recording assets, confirming ownership, documenting disclosures and tracking applications, agreements and key dates. Define who makes IP decisions, review the portfolio regularly, and coordinate licensing, renewals and responses to third-party concerns as business needs change.",
+				icon: ClipboardCheck,
 				image:
 					"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85",
 				alt: "Digital dashboard used to organize business information",
@@ -372,7 +383,10 @@ const basePages = {
 			{
 				number: "04",
 				title: "Grow",
-				text: "Revisit the portfolio as products, partnerships and commercial ambitions evolve.",
+				detailHeading: "Align IP with future opportunities",
+				detail:
+					"Revisit the portfolio as products, markets and partnerships evolve. Identify assets that may support expansion, collaboration, licensing or other commercial opportunities, and weigh those opportunities against cost, risk and business priorities. A regular review helps keep IP decisions connected to the organization’s next stage of growth.",
+				icon: TrendingUp,
 				image:
 					"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85",
 				alt: "Modern buildings representing business growth",
@@ -881,6 +895,95 @@ const patentServicePages = Object.fromEntries(
 const pages = { ...basePages, ...patentTypePages, ...patentServicePages };
 const discoveryTabs = tabs.filter((tab) => !tab.id.startsWith("patent-service-"));
 
+function IpStatCard({ stat }) {
+	return (
+		<article className="ip-stat-card">
+			<div className="ip-stat-image">
+				<img src={stat.image} alt={stat.alt} loading="lazy" />
+				<span>{stat.number}</span>
+			</div>
+			<div className="ip-stat-copy">
+				<h3>{stat.title}</h3>
+				<span className="ip-stat-label">Experience</span>
+				<p>{stat.text}</p>
+			</div>
+		</article>
+	);
+}
+
+function IpTopicFlipCard({ card, onNavigate }) {
+	const [isFlipped, setIsFlipped] = useState(false);
+
+	const toggleCard = () => setIsFlipped((flipped) => !flipped);
+	const handleKeyDown = (event) => {
+		if (event.target !== event.currentTarget) {
+			return;
+		}
+
+		if (event.key === "Enter" || event.key === " ") {
+			event.preventDefault();
+			toggleCard();
+		}
+	};
+
+	return (
+		<article
+			className={`ip-topic-card ip-strategy-flip-card${isFlipped ? " is-flipped" : ""}`}
+			role="button"
+			tabIndex={0}
+			aria-pressed={isFlipped}
+			aria-label={`${card.title}: ${isFlipped ? "details shown" : "show details"}`}
+			onClick={toggleCard}
+			onKeyDown={handleKeyDown}
+		>
+			<div className="ip-strategy-flip-inner">
+				<div
+					className="ip-strategy-face ip-strategy-front"
+					aria-hidden={isFlipped}
+					inert={isFlipped}
+				>
+					<div className="ip-topic-image">
+						<img src={card.image} alt={card.alt} loading="lazy" />
+						<span>{card.number}</span>
+					</div>
+					<div className="ip-topic-copy">
+						<h3>{card.title}</h3>
+						<span className="ip-card-arrow" aria-hidden="true">↗</span>
+					</div>
+				</div>
+				<div
+					className="ip-strategy-face ip-strategy-back"
+					aria-hidden={!isFlipped}
+					inert={!isFlipped}
+				>
+					{card.icon && (
+						<div className="ip-strategy-card-icon" aria-hidden="true">
+							<card.icon size={23} strokeWidth={1.8} />
+						</div>
+					)}
+					<h3>{card.detailHeading || card.title}</h3>
+					<p>{card.detail || card.text}</p>
+					{card.tabId && (
+						<button
+							className="ip-card-link"
+							type="button"
+							onClick={(event) => {
+								event.stopPropagation();
+								onNavigate(card.tabId);
+							}}
+						>
+							View service <span aria-hidden="true">↗</span>
+						</button>
+					)}
+					<span className="ip-strategy-back-hint">
+						<span aria-hidden="true">↶</span> Click to return
+					</span>
+				</div>
+			</div>
+		</article>
+	);
+}
+
 function IntellectualProperty() {
 	const [activeTab, setActiveTab] = useState("strategy");
 	const [heroSlideIndex, setHeroSlideIndex] = useState(0);
@@ -960,35 +1063,30 @@ function IntellectualProperty() {
 						<div className="ip-patent-info-grid">
 							<article>
 								<h3>Key conditions</h3>
-								<div className="ip-patent-condition-list">
+								<ul>
 									{patentConditions.map((condition) => (
-										<div key={condition.title}>
-											<strong>{condition.title}</strong>
-											<p>{condition.text}</p>
-										</div>
+										<li key={condition.title}><strong>{condition.title}:</strong> {condition.text}</li>
 									))}
-								</div>
+								</ul>
 							</article>
 							<article>
-								<h3>What a patent can give</h3>
-								<ul>
-									{patentRights.map((right) => <li key={right}>{right}</li>)}
-								</ul>
-								<h3 className="ip-patent-subheading">What it does not give</h3>
+								<h3>Patent rights and limits</h3>
+								<h4>What a patent can give</h4>
+								<ul>{patentRights.map((right) => <li key={right}>{right}</li>)}</ul>
+								<h4 className="ip-patent-subheading">What it does not give</h4>
 								<p>
-									A patent is an exclusionary right, not automatic permission to
-									practice an invention. Check for earlier rights and other
+									A patent is an exclusionary right, not automatic permission
+									to practice an invention. Check for earlier rights and other
 									regulatory requirements separately.
 								</p>
 							</article>
 							<article>
 								<h3>What is not patentable</h3>
-								<ul>
-									{patentExclusions.map((exclusion) => <li key={exclusion}>{exclusion}</li>)}
-								</ul>
+								<ul>{patentExclusions.map((exclusion) => <li key={exclusion}>{exclusion}</li>)}</ul>
 								<p className="ip-patent-note">
-									Indian patentability exclusions are statutory and fact-specific;
-									a qualified professional should assess the actual claims.
+									Indian patentability exclusions are statutory and
+									fact-specific; a qualified professional should assess the
+									actual claims.
 								</p>
 							</article>
 						</div>
@@ -1039,11 +1137,10 @@ function IntellectualProperty() {
 							</div>
 							<div className="ip-patent-process-grid">
 								{patentProcess.map((step, index) => (
-									<article key={step.title}>
+									<FlipCard key={step.title} title={step.title} details={<p>{step.text}</p>}>
 										<span>{String(index + 1).padStart(2, "0")}</span>
 										<h3>{step.title}</h3>
-										<p>{step.text}</p>
-									</article>
+									</FlipCard>
 								))}
 							</div>
 						</div>
@@ -1072,21 +1169,23 @@ function IntellectualProperty() {
 
 				{activePage.duration && (
 					<section className="ip-service-details ip-wrap" aria-label={`${activePage.sectionLabel} service details`}>
-						<article>
-							<span className="ip-eyebrow">INDICATIVE TIMELINE</span>
-							<h3>{activePage.duration}</h3>
-							<p>{activePage.timelineNote}</p>
-						</article>
-						<article>
-							<span className="ip-eyebrow">WHO IT’S FOR</span>
+						<FlipCard
+							title="Indicative timeline"
+							details={
+								<>
+									<p><strong>{activePage.duration}</strong></p>
+									<p>{activePage.timelineNote}</p>
+								</>
+							}
+						>
+							<h3>Indicative timeline</h3>
+						</FlipCard>
+						<FlipCard title="Designed around your stage" details={<p>{activePage.audience}</p>}>
 							<h3>Designed around your stage</h3>
-							<p>{activePage.audience}</p>
-						</article>
-						<article>
-							<span className="ip-eyebrow">TYPICAL OUTPUT</span>
+						</FlipCard>
+						<FlipCard title="Clear next steps" details={<p>{activePage.deliverable}</p>}>
 							<h3>Clear next steps</h3>
-							<p>{activePage.deliverable}</p>
-						</article>
+						</FlipCard>
 					</section>
 				)}
 
@@ -1146,23 +1245,11 @@ function IntellectualProperty() {
 					</div>
 					<div className={`ip-card-grid ${activeTab === "ip-services" ? "ip-services-card-grid" : ""}`}>
 						{activePage.cards.map((card) => (
-							<article className="ip-topic-card" key={card.number}>
-								<div className="ip-topic-image">
-									<img src={card.image} alt={card.alt} loading="lazy" />
-									<span>{card.number}</span>
-								</div>
-								<div className="ip-topic-copy">
-									<h3>{card.title}</h3>
-									<p>{card.text}</p>
-									{card.tabId ? (
-										<button className="ip-card-link" type="button" onClick={() => handleTabChange(card.tabId)}>
-											View service <span aria-hidden="true">↗</span>
-										</button>
-									) : (
-										<span className="ip-card-arrow" aria-hidden="true">↗</span>
-									)}
-								</div>
-							</article>
+							<IpTopicFlipCard
+								key={card.number}
+								card={card}
+								onNavigate={handleTabChange}
+							/>
 						))}
 					</div>
 				</section>}
@@ -1180,26 +1267,22 @@ function IntellectualProperty() {
 							</p>
 						</div>
 						<div className="ip-patent-why-grid">
-							<article>
+							<FlipCard title="Tech + Legal Team" details={<p>Our team brings together engineers from IITs and NITs with registered patent agents, helping carry technical detail clearly into patent work.</p>}>
 								<span>01</span>
 								<h3>Tech + Legal Team</h3>
-								<p>Our team brings together engineers from IITs and NITs with registered patent agents, helping carry technical detail clearly into patent work.</p>
-							</article>
-							<article>
+							</FlipCard>
+							<FlipCard title="Fixed Pricing" details={<p>No hourly billing. Packages start at ₹24,999; government fees are additional. Confirm the package scope and applicable charges before proceeding.</p>}>
 								<span>02</span>
 								<h3>Fixed Pricing</h3>
-								<p>No hourly billing. Packages start at ₹24,999; government fees are additional. Confirm the package scope and applicable charges before proceeding.</p>
-							</article>
-							<article>
+							</FlipCard>
+							<FlipCard title="Startup Focus" details={<p>Eligible DPIIT recognized startups may receive an 80% rebate on patent government filing fees and access SIPP facilitator support, subject to current scheme rules.</p>}>
 								<span>03</span>
 								<h3>Startup Focus</h3>
-								<p>Eligible DPIIT recognized startups may receive an 80% rebate on patent government filing fees and access SIPP facilitator support, subject to current scheme rules.</p>
-							</article>
-							<article>
+							</FlipCard>
+							<FlipCard title="Speed" details={<p>We target provisional filing within 48 hours after the technical disclosure, filing instructions and applicant details are complete and approved. An early filing can establish a priority date for the subject matter adequately disclosed, but does not guarantee a patent grant or market exclusivity.</p>}>
 								<span>04</span>
 								<h3>Speed</h3>
-								<p>We target provisional filing within 48 hours after the technical disclosure, filing instructions and applicant details are complete and approved. An early filing can establish a priority date for the subject matter adequately disclosed, but does not guarantee a patent grant or market exclusivity.</p>
-							</article>
+							</FlipCard>
 						</div>
 						<div className="ip-patent-service-cta">
 							<div>
@@ -1223,19 +1306,9 @@ function IntellectualProperty() {
 							<h2>{activePage.statHeading || (activePage.statCards ? "Key details for this patent service." : "Perspective built through meaningful work.")}</h2>
 						</div>
 					</div>
-					<div className={`ip-stats-grid ${activePage.statCards ? "ip-service-stats-grid" : ""} ${activeTab === "ip-services" ? "ip-ip-services-stats-grid" : ""} ${activePage.patentOverview ? "ip-patent-stats-grid" : ""} ${activePage.patentServiceOverview ? "ip-patent-service-stats-grid" : ""}`}>
-						{(activePage.statCards || experienceStats).map((stat, index) => (
-							<article className="ip-stat-card" key={stat.title}>
-								<div className="ip-stat-image">
-									<img src={stat.image} alt={stat.alt} loading="lazy" />
-									<span>{stat.number}</span>
-								</div>
-								<div className="ip-stat-copy">
-									<span className="ip-stat-index">0{index + 1}</span>
-									<h3>{stat.title}</h3>
-									<p>{stat.text}</p>
-								</div>
-							</article>
+					<div className={`ip-stats-grid stat-card-grid ${activePage.statCards ? "ip-service-stats-grid" : ""} ${activeTab === "ip-services" ? "ip-ip-services-stats-grid" : ""} ${activePage.patentOverview ? "ip-patent-stats-grid" : ""} ${activePage.patentServiceOverview ? "ip-patent-service-stats-grid" : ""}`}>
+						{(activePage.statCards || experienceStats).map((stat) => (
+							<IpStatCard key={stat.title} stat={stat} />
 						))}
 					</div>
 				</section>
@@ -1284,7 +1357,13 @@ function IntellectualProperty() {
 				.ip-page img { display: block; width: 100%; object-fit: cover; }
 				.ip-page button, .ip-page a { font: inherit; }
 				.ip-page button { cursor: pointer; }
-				.ip-wrap { width: min(100% - 64px, 1200px); margin-inline: auto; }
+				.ip-wrap {
+					width: min(
+						calc(100% - var(--site-page-gutter) - var(--site-page-gutter)),
+						var(--site-content-max)
+					);
+					margin-inline: auto;
+				}
 				.ip-hero {
 					position: relative;
 					width: 100%;
@@ -1306,7 +1385,10 @@ function IntellectualProperty() {
 				.ip-hero-content {
 					position: relative;
 					z-index: 1;
-					width: min(100% - 64px, 1200px);
+					width: min(
+						calc(100% - var(--site-page-gutter) - var(--site-page-gutter)),
+						var(--site-content-max)
+					);
 					margin: 0 auto;
 					padding: 95px 0 112px;
 					animation: ip-enter .55s ease both;
@@ -1326,7 +1408,7 @@ function IntellectualProperty() {
 					margin: 0;
 					font-family: Georgia, "Times New Roman", serif;
 					font-size: 60px;
-					font-weight: 400;
+					font-weight: 400;m
 					line-height: 1.08;
 				}
 				.ip-hero-content p {
@@ -1338,14 +1420,14 @@ function IntellectualProperty() {
 				}
 				.ip-hero-index {
 					position: absolute;
-					right: max(32px, calc((100vw - 1200px) / 2));
+					right: max(var(--site-page-gutter), calc((100vw - var(--site-content-max)) / 2));
 					bottom: 30px;
 					color: rgba(255,255,255,.76);
 					font-size: 12px;
 					font-weight: 700;
 					letter-spacing: 1px;
 				}
-				.ip-hero-slides { position: absolute; z-index: 1; bottom: 23px; left: max(32px, calc((100vw - 1200px) / 2)); display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.82); font-size: 12px; font-weight: 700; }
+				.ip-hero-slides { position: absolute; z-index: 1; bottom: 23px; left: max(var(--site-page-gutter), calc((100vw - var(--site-content-max)) / 2)); display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.82); font-size: 12px; font-weight: 700; }
 				.ip-hero-slides button { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(14,32,31,.18); color: #fff; font-size: 18px; transition: background .2s ease; }
 				.ip-hero-slides button:hover, .ip-hero-slides button:focus-visible { background: rgba(255,255,255,.2); }
 				.ip-content { animation: ip-content-enter .45s ease both; }
@@ -1355,7 +1437,7 @@ function IntellectualProperty() {
 					gap: 76px;
 					align-items: end;
 				}
-				.ip-intro { padding-top: 88px; padding-bottom: 68px; }
+				.ip-intro { padding-block: var(--site-section-space); }
 				.ip-intro h2, .ip-section-heading h2, .ip-dashboard-heading h2,
 				.ip-stats-heading h2, .ip-discover h2, .ip-feature-copy h2 {
 					max-width: 570px;
@@ -1371,19 +1453,20 @@ function IntellectualProperty() {
 					font-size: 16px;
 					line-height: 1.8;
 				}
-				.ip-service-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 76px; border: 1px solid var(--ip-line); background: rgba(255,255,255,.68); }
-				.ip-service-details article { min-width: 0; padding: 23px 25px; border-right: 1px solid var(--ip-line); }
+				.ip-service-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: var(--site-section-space-compact); border: 1px solid var(--ip-line); background: rgba(255,255,255,.68); }
+				.ip-service-details article { min-width: 0; padding: var(--site-card-padding); border-right: 1px solid var(--ip-line); }
 				.ip-service-details article:last-child { border-right: 0; }
 				.ip-service-details .ip-eyebrow { margin-bottom: 9px; font-size: 10px; }
 				.ip-service-details h3 { margin: 0 0 7px; font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 400; line-height: 1.3; }
 				.ip-service-details p { margin: 0; color: var(--ip-muted); font-size: 13px; line-height: 1.65; }
-				.ip-patent-guide { padding-bottom: 74px; }
-				.ip-patent-guide-heading { margin-bottom: 25px; }
+				.ip-patent-guide { padding-bottom: var(--site-section-space); }
+				.ip-patent-guide-heading { margin-bottom: var(--site-grid-gap); }
 				.ip-patent-guide-heading h2, .ip-patent-example h2 { max-width: 720px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 32px; font-weight: 400; line-height: 1.2; }
 				.ip-patent-guide-heading > p { max-width: 780px; margin: 14px 0 0; color: var(--ip-muted); font-size: 14px; }
-				.ip-patent-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-				.ip-patent-info-grid > article { min-width: 0; padding: 24px; border: 1px solid var(--ip-line); background: rgba(255,255,255,.72); }
+				.ip-patent-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--site-grid-gap); }
+				.ip-patent-info-grid > article { min-width: 0; padding: var(--site-card-padding); border: 1px solid var(--ip-line); background: rgba(255,255,255,.72); }
 				.ip-patent-info-grid h3 { margin: 0 0 16px; font-size: 17px; font-weight: 700; }
+				.ip-patent-info-grid h4 { margin: 22px 0 8px; font-size: 14px; font-weight: 700; }
 				.ip-patent-condition-list { display: grid; gap: 16px; }
 				.ip-patent-condition-list strong { color: var(--ip-accent); font-size: 13px; }
 				.ip-patent-condition-list p, .ip-patent-info-grid > article > p { margin: 4px 0 0; color: var(--ip-muted); font-size: 13px; line-height: 1.65; }
@@ -1391,7 +1474,7 @@ function IntellectualProperty() {
 				.ip-patent-info-grid li::marker { color: var(--ip-accent); }
 				.ip-patent-info-grid .ip-patent-subheading { margin-top: 24px; }
 				.ip-patent-info-grid .ip-patent-note { margin-top: 15px; font-size: 12px; }
-				.ip-patent-types, .ip-patent-process { margin-top: 72px; }
+				.ip-patent-types, .ip-patent-process { margin-top: var(--site-section-space-compact); }
 				.ip-patent-table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--ip-line); background: #fff; }
 				.ip-patent-table { width: 100%; min-width: 960px; border-collapse: collapse; text-align: left; }
 				.ip-patent-table th, .ip-patent-table td { padding: 15px 16px; border-bottom: 1px solid var(--ip-line); vertical-align: top; font-size: 12px; line-height: 1.6; }
@@ -1403,11 +1486,11 @@ function IntellectualProperty() {
 				.ip-patent-table tbody td { color: var(--ip-muted); }
 				.ip-patent-table tbody tr:last-child th, .ip-patent-table tbody tr:last-child td { border-bottom: 0; }
 				.ip-patent-process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ip-line); border-left: 1px solid var(--ip-line); }
-				.ip-patent-process-grid article { min-height: 160px; padding: 20px; border-right: 1px solid var(--ip-line); border-bottom: 1px solid var(--ip-line); background: rgba(255,255,255,.55); }
-				.ip-patent-process-grid article > span { color: var(--ip-accent); font-size: 11px; font-weight: 800; }
+				.ip-patent-process-grid article { min-height: 160px; padding: var(--site-card-padding); border-right: 1px solid var(--ip-line); border-bottom: 1px solid var(--ip-line); background: rgba(255,255,255,.55); }
+				.ip-patent-process-grid article > .flip-card-inner > .flip-card-front > span { color: var(--ip-accent); font-size: 11px; font-weight: 800; }
 				.ip-patent-process-grid h3 { margin: 8px 0 5px; font-size: 16px; }
 				.ip-patent-process-grid p { margin: 0; color: var(--ip-muted); font-size: 12px; line-height: 1.65; }
-				.ip-patent-example { margin-top: 48px; padding: 30px; border-left: 3px solid var(--ip-accent); background: #f0f7f4; }
+				.ip-patent-example { margin-top: var(--site-section-space-compact); padding: var(--site-card-padding); border-left: 3px solid var(--ip-accent); background: #f0f7f4; }
 				.ip-patent-example .ip-eyebrow { margin-bottom: 9px; }
 				.ip-patent-example h2 { font-size: 27px; }
 				.ip-patent-example p { max-width: 950px; margin: 13px 0 0; color: var(--ip-muted); font-size: 14px; line-height: 1.75; }
@@ -1417,7 +1500,7 @@ function IntellectualProperty() {
 					grid-template-columns: 1.05fr .95fr;
 					gap: 70px;
 					align-items: center;
-					padding-bottom: 94px;
+					padding-bottom: var(--site-section-space);
 				}
 				.ip-feature-image { position: relative; min-height: 420px; overflow: visible; }
 				.ip-feature-image img { height: 420px; }
@@ -1436,28 +1519,46 @@ function IntellectualProperty() {
 				.ip-feature-copy > p:last-of-type { margin-bottom: 0; }
 				.ip-capability-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
 				.ip-capability-list span { padding: 7px 10px; border: 1px solid var(--ip-line); color: #4f5269; font-size: 12px; line-height: 1.35; }
-				.ip-offerings { padding-top: 72px; padding-bottom: 84px; border-top: 1px solid var(--ip-line); }
-				.ip-section-heading { margin-bottom: 32px; }
+				.ip-offerings { padding-block: var(--site-section-space); border-top: 1px solid var(--ip-line); }
+				.ip-section-heading { margin-bottom: var(--site-grid-gap); }
 				.ip-section-heading > p { max-width: 500px; margin-bottom: 0; }
-				.ip-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+				.ip-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--site-grid-gap); }
 				.ip-card-grid.ip-services-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 				.ip-topic-card { min-width: 0; background: var(--ip-paper); transition: transform .35s ease, box-shadow .35s ease; }
 				.ip-topic-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(23,25,77,.11); }
-				.ip-topic-image { position: relative; height: 185px; overflow: hidden; background: #e4e5ed; }
+				.ip-strategy-flip-card { perspective: 1300px; cursor: pointer; outline: none; background: transparent; }
+				.ip-strategy-flip-card:focus-visible { outline: 3px solid rgba(31,72,126,.38); outline-offset: 4px; }
+				.ip-strategy-flip-inner { position: relative; display: grid; height: 100%; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.72,.24,1); }
+				.ip-strategy-flip-card.is-flipped .ip-strategy-flip-inner { transform: rotateY(180deg); }
+				.ip-strategy-face { grid-area: 1 / 1; min-width: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+				.ip-strategy-front { display: flex; flex-direction: column; }
+				.ip-strategy-back { display: flex; flex-direction: column; padding: 23px 20px 17px; border: 1px solid rgba(34,66,119,.12); background: radial-gradient(circle at 100% 0%, rgba(52,106,171,.11), transparent 38%), linear-gradient(145deg,#fff 0%,#f8fafd 66%,#eef3f9 100%); color: var(--ip-ink); transform: rotateY(180deg); }
+				.ip-strategy-card-icon { display: grid; width: 43px; height: 43px; flex: 0 0 43px; place-items: center; margin-bottom: 12px; border: 1px solid rgba(31,72,126,.14); border-radius: 50%; background: rgba(255,255,255,.82); color: var(--ip-accent); }
+				.ip-strategy-back h3 { margin: 0 0 9px; color: var(--ip-ink); font-size: 17px; font-weight: 700; line-height: 1.35; }
+				.ip-strategy-back p { margin: 0; color: var(--ip-muted); font-size: 12px; line-height: 1.6; }
+				.ip-strategy-back-hint { display: flex; justify-content: flex-end; gap: 6px; margin-top: auto; padding-top: 16px; color: var(--ip-accent); font-size: 10px; font-weight: 800; letter-spacing: .45px; text-transform: uppercase; }
+				.ip-topic-image { position: relative; aspect-ratio: var(--site-card-image-ratio); overflow: hidden; background: #e4e5ed; }
 				.ip-topic-image img { height: 100%; transition: transform .55s ease; }
 				.ip-topic-card:hover .ip-topic-image img { transform: scale(1.05); }
 				.ip-topic-image > span { position: absolute; top: 13px; left: 13px; display: grid; width: 31px; height: 31px; place-items: center; background: #ffffff; color: var(--ip-accent); font-size: 11px; font-weight: 800; }
-				.ip-topic-copy { position: relative; min-height: 170px; padding: 19px 18px 38px; }
+				.ip-topic-copy {
+					position: relative;
+					padding: var(--site-card-padding);
+					padding-bottom: calc(var(--site-card-padding) + 10px);
+				}
+				.ip-topic-card .flip-card-details { position: relative; padding: 0 18px 42px; }
+				.ip-topic-card .flip-card-details > p { margin: 0; color: var(--ip-muted); font-size: 13px; line-height: 1.65; }
 				.ip-topic-copy h3 { margin: 0 0 8px; color: var(--ip-ink); font-size: 17px; font-weight: 700; line-height: 1.4; }
 				.ip-topic-copy p { margin: 0; color: var(--ip-muted); font-size: 13px; line-height: 1.65; }
 				.ip-card-arrow { position: absolute; right: 17px; bottom: 13px; color: var(--ip-accent); font-size: 17px; transition: transform .2s ease; }
 				.ip-topic-card:hover .ip-card-arrow { transform: translate(3px, -3px); }
 				.ip-card-link { position: absolute; right: 17px; bottom: 13px; display: inline-flex; align-items: center; gap: 8px; border: 0; padding: 0; background: transparent; color: var(--ip-accent); font-size: 12px; font-weight: 700; }
+				.ip-strategy-back .ip-card-link { position: static; align-self: flex-start; margin-top: 16px; }
 				.ip-card-link span { transition: transform .2s ease; }
 				.ip-card-link:hover span, .ip-card-link:focus-visible span { transform: translate(3px, -3px); }
-				.ip-patent-service-why { padding-top: 68px; padding-bottom: 80px; border-top: 1px solid var(--ip-line); }
-				.ip-patent-why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-				.ip-patent-why-grid article { min-width: 0; padding: 22px 19px; border: 1px solid var(--ip-line); background: rgba(255,255,255,.7); }
+				.ip-patent-service-why { padding-block: var(--site-section-space); border-top: 1px solid var(--ip-line); }
+				.ip-patent-why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--site-grid-gap); }
+				.ip-patent-why-grid article { min-width: 0; padding: var(--site-card-padding); border: 1px solid var(--ip-line); background: rgba(255,255,255,.7); }
 				.ip-patent-why-grid article > span { color: var(--ip-accent); font-size: 11px; font-weight: 800; }
 				.ip-patent-why-grid h3 { margin: 10px 0 7px; font-size: 16px; }
 				.ip-patent-why-grid p { margin: 0; color: var(--ip-muted); font-size: 13px; line-height: 1.65; }
@@ -1467,38 +1568,38 @@ function IntellectualProperty() {
 				.ip-patent-service-cta p { max-width: 720px; margin: 7px 0 0; color: var(--ip-muted); font-size: 12px; }
 				.ip-patent-service-cta a { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; padding: 12px 16px; background: var(--ip-accent); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
 				.ip-patent-service-cta a:hover, .ip-patent-service-cta a:focus-visible { background: #11665d; }
-				.ip-dashboard { margin-bottom: 80px; padding: 34px; border: 1px solid var(--ip-line); background: #fbfbfd; }
-				.ip-dashboard-heading { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 25px; }
+				.ip-dashboard { margin-bottom: var(--site-section-space); padding: var(--site-card-padding); border: 1px solid var(--ip-line); background: #fbfbfd; }
+				.ip-dashboard-heading { display: flex; justify-content: space-between; gap: var(--site-grid-gap); align-items: end; margin-bottom: var(--site-grid-gap); }
 				.ip-dashboard-heading h2 { max-width: 640px; font-size: 30px; }
 				.ip-dashboard-status { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; color: #55576d; font-size: 12px; font-weight: 600; }
 				.ip-dashboard-status i { width: 8px; height: 8px; border-radius: 50%; background: #5b9c7a; }
 				.ip-dashboard-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--ip-line); background: #ffffff; }
-				.ip-dashboard-card { min-height: 155px; padding: 19px 17px; border-right: 1px solid var(--ip-line); }
+				.ip-dashboard-card { min-height: 155px; padding: var(--site-card-padding); border-right: 1px solid var(--ip-line); }
 				.ip-dashboard-card:last-child { border-right: 0; }
 				.ip-dashboard-card > span { color: var(--ip-accent); font-size: 11px; font-weight: 800; }
 				.ip-dashboard-card h3 { margin: 12px 0 5px; font-size: 15px; line-height: 1.4; }
 				.ip-dashboard-card p { min-height: 44px; margin: 0; color: var(--ip-muted); font-size: 12px; line-height: 1.55; }
 				.ip-dashboard-rule { height: 3px; margin-top: 14px; background: #e8e8f0; }
 				.ip-dashboard-rule i { display: block; width: 72%; height: 100%; background: var(--ip-accent); opacity: .72; }
-				.ip-stats { padding-top: 72px; padding-bottom: 90px; border-top: 1px solid var(--ip-line); }
-				.ip-stats-heading { margin-bottom: 28px; }
+				.ip-stats { padding-block: var(--site-section-space); border-top: 1px solid var(--ip-line); }
+				.ip-stats-heading { margin-bottom: var(--site-grid-gap); }
 				.ip-stats-heading .ip-eyebrow { margin-bottom: 10px; }
 				.ip-stats-heading h2 { max-width: 600px; font-size: 32px; }
-				.ip-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+				.ip-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--site-grid-gap); }
 				.ip-stats-grid.ip-service-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 800px; }
 				.ip-stats-grid.ip-ip-services-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
 				.ip-stats-grid.ip-patent-stats-grid, .ip-stats-grid.ip-patent-service-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
-				.ip-stat-card { min-width: 0; background: var(--ip-paper); }
-				.ip-stat-image { position: relative; height: 190px; overflow: hidden; background: #e1e1ea; }
+				.ip-stat-card { min-width: 0; border: 1px solid var(--ip-line); background: var(--ip-paper); }
+				.ip-stat-image { position: relative; aspect-ratio: var(--site-card-image-ratio); overflow: hidden; background: #e1e1ea; }
 				.ip-stat-image::after { position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgba(5,8,48,.7)); content: ""; }
 				.ip-stat-image img { height: 100%; transition: transform .55s ease; }
 				.ip-stat-card:hover .ip-stat-image img { transform: scale(1.05); }
 				.ip-stat-image > span { position: absolute; z-index: 1; bottom: 13px; left: 17px; color: #ffffff; font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1; }
-				.ip-stat-copy { position: relative; min-height: 147px; padding: 20px 18px 22px; }
-				.ip-stat-index { position: absolute; top: 21px; right: 17px; color: #858598; font-size: 11px; font-weight: 700; }
-				.ip-stat-copy h3 { max-width: 190px; margin: 0 18px 8px 0; color: var(--ip-ink); font-size: 16px; line-height: 1.4; }
-				.ip-stat-copy p { margin: 0; color: var(--ip-muted); font-size: 13px; line-height: 1.6; }
-				.ip-discover { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; padding-top: 76px; padding-bottom: 96px; border-top: 1px solid var(--ip-line); }
+				.ip-stat-copy { min-height: 190px; padding: var(--site-card-padding); }
+				.ip-stat-copy h3 { min-height: 48px; margin: 0 0 27px; color: var(--ip-ink); font-size: 16px; line-height: 1.4; }
+				.ip-stat-label { display: block; color: #e5393f; font-size: 11px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+				.ip-stat-copy p { margin: 14px 0 0; color: var(--ip-muted); font-size: 14px; line-height: 1.65; }
+				.ip-discover { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--site-section-space-compact); padding-block: var(--site-section-space); border-top: 1px solid var(--ip-line); }
 				.ip-discover h2 { max-width: 420px; font-size: 34px; }
 				.ip-discover-links { border-top: 1px solid var(--ip-line); }
 				.ip-discover-link { display: grid; grid-template-columns: 46px 1fr 24px; gap: 12px; align-items: center; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid var(--ip-line); background: transparent; color: var(--ip-ink); text-align: left; }
@@ -1514,7 +1615,6 @@ function IntellectualProperty() {
 					.ip-feature { gap: 46px; }
 					.ip-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 					.ip-card-grid.ip-services-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-					.ip-topic-image { height: 220px; }
 					.ip-dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 					.ip-dashboard-card:nth-child(2) { border-right: 0; }
 					.ip-dashboard-card:nth-child(-n+2) { border-bottom: 1px solid var(--ip-line); }
@@ -1523,54 +1623,46 @@ function IntellectualProperty() {
 					.ip-stats-grid.ip-ip-services-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 					.ip-stats-grid.ip-patent-stats-grid, .ip-stats-grid.ip-patent-service-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 					.ip-patent-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-					.ip-stat-image { height: 220px; }
 				}
 				@media (max-width: 640px) {
 					.ip-page { font-size: 16px; }
-					.ip-wrap { width: calc(100% - 40px); }
 					.ip-hero { height: auto; min-height: 430px; }
-					.ip-hero-content { width: calc(100% - 40px); padding: 70px 0 88px; }
+					.ip-hero-content { padding: 70px 0 88px; }
 					.ip-hero h1 { font-size: 42px; }
 					.ip-hero-content p { margin-top: 20px; font-size: 15px; }
 					.ip-hero-index { right: 20px; bottom: 21px; }
 					.ip-hero-slides { left: 20px; bottom: 14px; }
-					.ip-intro, .ip-section-heading, .ip-feature, .ip-discover { grid-template-columns: 1fr; gap: 25px; }
+					.ip-intro, .ip-section-heading, .ip-feature, .ip-discover { grid-template-columns: 1fr; gap: var(--site-grid-gap); }
 					.ip-service-details { grid-template-columns: 1fr; margin-bottom: 60px; }
-					.ip-service-details article { padding: 19px 18px; border-right: 0; border-bottom: 1px solid var(--ip-line); }
+					.ip-service-details article { padding: var(--site-card-padding); border-right: 0; border-bottom: 1px solid var(--ip-line); }
 					.ip-service-details article:last-child { border-bottom: 0; }
-					.ip-intro { padding-top: 62px; padding-bottom: 52px; }
 					.ip-intro h2, .ip-section-heading h2, .ip-feature-copy h2 { font-size: 32px; }
-					.ip-feature { padding-bottom: 64px; }
+					.ip-feature { padding-bottom: var(--site-section-space); }
 					.ip-feature-image, .ip-feature-image img { min-height: 290px; height: 290px; }
 					.ip-photo-caption { right: 10px; bottom: 14px; }
-					.ip-offerings { padding-top: 58px; padding-bottom: 66px; }
-					.ip-section-heading { margin-bottom: 25px; }
-					.ip-card-grid { grid-template-columns: 1fr; gap: 17px; }
+					.ip-card-grid { grid-template-columns: 1fr; }
 					.ip-card-grid.ip-services-card-grid { grid-template-columns: 1fr; }
-					.ip-topic-image { height: 215px; }
-					.ip-topic-copy { min-height: auto; padding-bottom: 42px; }
-					.ip-dashboard { width: calc(100% - 40px); margin-bottom: 60px; padding: 23px 16px; }
+					.ip-topic-copy { min-height: auto; }
+					.ip-strategy-back { padding: 20px 18px 15px; }
+					.ip-strategy-back p { font-size: 12px; line-height: 1.55; }
+					.ip-dashboard { margin-bottom: var(--site-section-space-compact); }
 					.ip-dashboard-heading { display: block; }
 					.ip-dashboard-heading h2 { font-size: 27px; }
 					.ip-dashboard-status { margin-top: 15px; }
-					.ip-dashboard-grid { grid-template-columns: 1fr 1fr; }
-					.ip-dashboard-card { min-height: 160px; padding: 15px 12px; }
-					.ip-dashboard-card:nth-child(2) { border-right: 0; }
-					.ip-dashboard-card:nth-child(3) { border-bottom: 0; border-right: 1px solid var(--ip-line); }
-					.ip-dashboard-card:nth-child(4) { border-bottom: 0; }
-					.ip-stats { padding-top: 58px; padding-bottom: 66px; }
+					.ip-dashboard-grid { grid-template-columns: 1fr; }
+					.ip-dashboard-card { min-height: 0; border-right: 0; border-bottom: 1px solid var(--ip-line); }
+					.ip-dashboard-card:last-child { border-bottom: 0; }
 					.ip-stats-heading h2, .ip-discover h2 { font-size: 29px; }
-					.ip-stats-grid { grid-template-columns: 1fr; gap: 14px; }
+					.ip-stats-grid { grid-template-columns: 1fr; }
 					.ip-stats-grid.ip-service-stats-grid { grid-template-columns: 1fr; }
 					.ip-stats-grid.ip-ip-services-stats-grid { grid-template-columns: 1fr; }
 					.ip-stats-grid.ip-patent-stats-grid, .ip-stats-grid.ip-patent-service-stats-grid { grid-template-columns: 1fr; }
 					.ip-patent-why-grid { grid-template-columns: 1fr; }
-					.ip-patent-service-why { padding-top: 55px; padding-bottom: 60px; }
-					.ip-patent-service-cta { display: block; padding: 21px 19px; }
+					.ip-patent-service-cta { display: block; padding: var(--site-card-padding); }
 					.ip-patent-service-cta a { margin-top: 17px; }
-					.ip-stat-image { height: 210px; }
-					.ip-stat-copy { min-height: 130px; }
-					.ip-discover { gap: 27px; padding-top: 60px; padding-bottom: 70px; }
+					.ip-stat-copy { min-height: 0; }
+					.ip-stat-copy h3 { min-height: 0; margin-bottom: 24px; }
+					.ip-stat-copy p { font-size: 13px; }
 					.ip-discover-link strong { font-size: 16px; }
 				}
 				@media (prefers-reduced-motion: reduce) {

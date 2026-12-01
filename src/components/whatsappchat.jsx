@@ -27,18 +27,39 @@ function WhatsAppChat() {
 			<style>{`
 				.tesla-qr-button {
 					position: fixed;
-					right: 35px;
-					bottom: 104px;
+					right: 33px;
+					bottom: 108px;
 					z-index: 81;
-					width: 48px;
-					height: 48px;
-					border: 2px solid #173d2b;
+					width: 58px;
+					height: 58px;
+					display: grid;
+					place-items: center;
+					padding: 0;
+					border: 1px solid rgba(23, 61, 158, 0.12);
 					border-radius: 50%;
 					background: #fff;
-					color: #173d2b;
-					font: 700 12px "DM Sans", "Segoe UI", sans-serif;
+					color: #173d9e;
 					cursor: pointer;
-					box-shadow: 0 5px 16px rgba(20, 50, 35, 0.2);
+					box-shadow: 0 10px 28px rgba(23, 61, 158, 0.16);
+					animation: tesla-qr-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+					transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+				}
+
+				.tesla-qr-button:hover,
+				.tesla-qr-button:focus-visible {
+					transform: translateY(-4px);
+					border-color: rgba(23, 61, 190, 0.24);
+					box-shadow: 0 14px 34px rgba(23, 61, 43, 0.22);
+				}
+
+				.tesla-qr-button:focus-visible {
+					outline: 3px solid rgba(32, 81, 232, 0.28);
+					outline-offset: 4px;
+				}
+
+				.tesla-qr-button svg {
+					width: 27px;
+					height: 27px;
 				}
 
 				.tesla-qr-overlay {
@@ -48,50 +69,124 @@ function WhatsAppChat() {
 					display: grid;
 					place-items: center;
 					padding: 20px;
-					background: rgba(0, 0, 0, 0.55);
+					background: rgba(5, 24, 68, 0.66);
+					backdrop-filter: blur(8px);
 				}
 
 				.tesla-qr-dialog {
 					position: relative;
-					width: min(100%, 360px);
-					padding: 28px;
-					border-radius: 16px;
+					width: min(100%, 430px);
+					max-height: calc(100dvh - 40px);
+					overflow-y: auto;
+					padding: 38px 34px 30px;
+					border: 1px solid rgba(23, 61, 190, 0.10);
+					border-radius: 24px;
 					background: #fff;
 					color: #173d2b;
 					text-align: center;
 					font-family: "DM Sans", "Segoe UI", sans-serif;
-					box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+					box-shadow: 0 24px 70px rgba(4, 27, 82, 0.32);
+					animation: tesla-qr-card-enter 220ms ease-out both;
 				}
 
 				.tesla-qr-close {
 					position: absolute;
-					top: 10px;
-					right: 12px;
-					border: 0;
-					background: transparent;
-					color: #173d2b;
-					font-size: 26px;
+					top: 14px;
+					right: 14px;
+					width: 40px;
+					height: 40px;
+					display: grid;
+					place-items: center;
+					padding: 0;
+					border: 1px solid #dde5f2;
+					border-radius: 50%;
+					background: #f7f9fd;
+					color: #173d9e;
 					cursor: pointer;
+					transition: background 160ms ease, transform 160ms ease;
+				}
+
+				.tesla-qr-close:hover,
+				.tesla-qr-close:focus-visible {
+					background: #edf2ff;
+					transform: rotate(6deg);
+				}
+
+				.tesla-qr-close:focus-visible {
+					outline: 3px solid rgba(32, 81, 232, 0.22);
+					outline-offset: 3px;
+				}
+
+				.tesla-qr-close svg {
+					width: 20px;
+					height: 20px;
+				}
+
+				.tesla-qr-dialog h2 {
+					max-width: 320px;
+					margin: 0 auto 9px;
+					color: #123879;
+					font-size: 25px;
+					line-height: 1.25;
+					letter-spacing: -0.3px;
+				}
+
+				.tesla-qr-instruction {
+					margin: 0;
+					color: #68758a;
+					font-size: 15px;
+					line-height: 1.55;
 				}
 
 				.tesla-qr-code {
 					display: block;
-					width: 220px;
-					height: 220px;
-					margin: 20px auto;
+					width: min(250px, calc(100% - 30px));
+					height: auto;
+					margin: 24px auto 16px;
+					padding: 12px;
+					border: 1px solid #e3e8f2;
+					border-radius: 16px;
+					background: #fff;
+					box-shadow: 0 10px 28px rgba(16, 48, 116, 0.10);
 				}
 
 				.tesla-qr-link {
-					color: #173d2b;
+					display: inline-flex;
+					align-items: center;
+					justify-content: center;
+					min-height: 44px;
+					padding: 10px 18px;
+					border-radius: 999px;
+					background: #173d9e;
+					color: #fff;
 					font-size: 14px;
+					font-weight: 700;
+					text-decoration: none;
 					overflow-wrap: anywhere;
+					transition: background 160ms ease, transform 160ms ease;
+				}
+
+				.tesla-qr-link:hover,
+				.tesla-qr-link:focus-visible {
+					background: #2051e8;
+					transform: translateY(-2px);
 				}
 
 				.tesla-qr-payee {
-					margin: 0 0 14px;
-					color: #173d2b;
-					font-size: 14px;
-					line-height: 1.6;
+					margin: 0 0 12px;
+					color: #52627e;
+					font-size: 13px;
+					line-height: 1.5;
+				}
+
+				@keyframes tesla-qr-enter {
+					from { opacity: 0; transform: translateY(10px) scale(0.94); }
+					to { opacity: 1; transform: translateY(0) scale(1); }
+				}
+
+				@keyframes tesla-qr-card-enter {
+					from { opacity: 0; transform: translateY(12px) scale(0.97); }
+					to { opacity: 1; transform: translateY(0) scale(1); }
 				}
 
 				.tesla-whatsapp-button {
@@ -176,8 +271,10 @@ function WhatsAppChat() {
 
 				@media (max-width: 600px) {
 					.tesla-qr-button {
-						right: 20px;
-						bottom: max(152px, calc(env(safe-area-inset-bottom) + 134px));
+						right: 15px;
+						bottom: max(164px, calc(env(safe-area-inset-bottom) + 148px));
+						width: 56px;
+						height: 56px;
 					}
 
 					.tesla-whatsapp-button {
@@ -187,10 +284,31 @@ function WhatsAppChat() {
 						height: 56px;
 					}
 
+					.tesla-qr-dialog {
+						width: min(100%, 390px);
+						padding: 34px 20px 24px;
+						border-radius: 20px;
+					}
+
+					.tesla-qr-dialog h2 {
+						padding: 0 34px;
+						font-size: 21px;
+					}
+
+					.tesla-qr-code {
+						width: min(220px, calc(100% - 24px));
+						margin-top: 20px;
+					}
 				}
 
 				@media (prefers-reduced-motion: reduce) {
 					.tesla-whatsapp-button {
+						animation: none;
+						transition: none;
+					}
+
+					.tesla-qr-button,
+					.tesla-qr-dialog {
 						animation: none;
 						transition: none;
 					}
@@ -208,7 +326,12 @@ function WhatsAppChat() {
 				aria-expanded={isQrOpen}
 				title="Scan to pay with Google Pay or another UPI app"
 			>
-				QR
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+					<rect x="3" y="3" width="6" height="6" rx="1" />
+					<rect x="15" y="3" width="6" height="6" rx="1" />
+					<rect x="3" y="15" width="6" height="6" rx="1" />
+					<path d="M15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z" />
+				</svg>
 			</button>
 			<a
 				className="tesla-whatsapp-button"
@@ -242,10 +365,12 @@ function WhatsAppChat() {
 							onClick={() => setIsQrOpen(false)}
 							aria-label="Close QR code"
 						>
-							&times;
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+								<path d="M6 6l12 12M18 6L6 18" />
+							</svg>
 						</button>
-						<h2 id="tesla-qr-title">Pay with UPI</h2>
-						<p>Scan with Google Pay or any UPI app.</p>
+						<h2 id="tesla-qr-title">Scan to Connect with Tesla Innovation</h2>
+						<p className="tesla-qr-instruction">Scan the QR code to connect with us.</p>
 						<QRCodeSVG
 							className="tesla-qr-code"
 							value={upiPaymentLink}

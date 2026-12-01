@@ -1,7 +1,175 @@
 import { Link, useParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef } from "react";
 import clients from "../Data/clients";
 import "./OurClients.css";
+
+function ClientLogoCarouselRow({ entries, label, direction }) {
+  const viewportRef = useRef(null);
+  const firstSetRef = useRef(null);
+  const isPausedRef = useRef(false);
+  const isHoveredRef = useRef(false);
+  const isFocusedRef = useRef(false);
+  const isPointerDownRef = useRef(false);
+
+  const updatePausedState = () => {
+    isPausedRef.current = isHoveredRef.current || isFocusedRef.current || isPointerDownRef.current;
+  };
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const loopWidth = firstSetRef.current?.offsetWidth;
+    if (!viewport || !loopWidth) return undefined;
+    viewport.scrollLeft = direction < 0 ? loopWidth : 0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    let frameId;
+    let previousTime;
+    const scroll = (time) => {
+      if (previousTime !== undefined && !isPausedRef.current) {
+        const distance = Math.min(time - previousTime, 40) * 0.032;
+        if (direction > 0) {
+          viewport.scrollLeft += distance;
+          if (viewport.scrollLeft >= loopWidth) viewport.scrollLeft -= loopWidth;
+        } else {
+          viewport.scrollLeft -= distance;
+          if (viewport.scrollLeft <= 0) viewport.scrollLeft += loopWidth;
+        }
+      }
+      previousTime = time;
+      frameId = window.requestAnimationFrame(scroll);
+    };
+
+    frameId = window.requestAnimationFrame(scroll);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [direction]);
+
+  const moveCarousel = (direction) => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const card = viewport.querySelector(".clients-logo-card");
+    const gap = card ? parseFloat(window.getComputedStyle(card.parentElement).columnGap) || 0 : 14;
+    const step = (card?.getBoundingClientRect().width || 160) + gap;
+    const loopWidth = firstSetRef.current?.offsetWidth || 0;
+    let nextPosition = viewport.scrollLeft + direction * step;
+    if (loopWidth && nextPosition < 0) {
+      nextPosition += loopWidth;
+    } else if (loopWidth && nextPosition >= loopWidth) {
+      nextPosition -= loopWidth;
+    }
+    viewport.scrollLeft = nextPosition;
+  };
+
+  const renderCards = (isDuplicate = false) => entries.map((entry) => (
+    <article
+      className="clients-logo-card"
+      key={`${entry.rank}-${entry.name}`}
+      role="listitem"
+    >
+      {entry.logo && (
+        <div className="clients-logo-card-logos">
+          {(Array.isArray(entry.logo) ? entry.logo : [entry.logo]).map((logo) => (
+            <img
+              className="clients-logo-card-image"
+              key={logo}
+              src={logo}
+              alt={isDuplicate ? "" : `${entry.name} logo`}
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </div>
+      )}
+      <div className="clients-logo-card-copy">
+        <h3>{entry.name}</h3>
+      </div>
+    </article>
+  ));
+
+  return (
+    <div
+      className="clients-carousel-row"
+      onMouseEnter={() => { isHoveredRef.current = true; updatePausedState(); }}
+      onMouseLeave={() => { isHoveredRef.current = false; updatePausedState(); }}
+      onFocusCapture={() => { isFocusedRef.current = true; updatePausedState(); }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          isFocusedRef.current = false;
+          updatePausedState();
+        }
+      }}
+      onPointerDown={() => { isPointerDownRef.current = true; updatePausedState(); }}
+      onPointerUp={() => { isPointerDownRef.current = false; updatePausedState(); }}
+      onPointerCancel={() => { isPointerDownRef.current = false; updatePausedState(); }}
+    >
+      <button
+        className="clients-carousel-control"
+        type="button"
+        aria-label={`Scroll ${label} left`}
+        onClick={() => moveCarousel(-1)}
+      >
+        <ChevronLeft size={20} aria-hidden="true" />
+      </button>
+      <div
+        className="clients-carousel-viewport"
+        ref={viewportRef}
+        role="region"
+        aria-label={`${label} logos`}
+      >
+        <div className="clients-carousel-track">
+          <div className="clients-carousel-set" ref={firstSetRef} role="list" aria-label={`${label} entries`}>
+            {renderCards()}
+          </div>
+          <div className="clients-carousel-set" role="list" aria-hidden="true">
+            {renderCards(true)}
+          </div>
+          <div className="clients-carousel-set" role="list" aria-hidden="true">
+            {renderCards(true)}
+          </div>
+          <div className="clients-carousel-set" role="list" aria-hidden="true">
+            {renderCards(true)}
+          </div>
+        </div>
+      </div>
+      <button
+        className="clients-carousel-control"
+        type="button"
+        aria-label={`Scroll ${label} right`}
+        onClick={() => moveCarousel(1)}
+      >
+        <ChevronRight size={20} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+function ClientLogoCarousel({ category }) {
+  const rowCount = 3;
+  const entriesPerRow = Math.floor(category.entries.length / rowCount);
+  const extraEntries = category.entries.length % rowCount;
+  const rows = Array.from({ length: rowCount }, (_, index) => {
+    const start = index * entriesPerRow + Math.min(index, extraEntries);
+    const count = entriesPerRow + (index < extraEntries ? 1 : 0);
+    return {
+      entries: category.entries.slice(start, start + count),
+      label: `${category.label}, row ${index + 1}`,
+      direction: index % 2 === 0 ? -1 : 1,
+    };
+  });
+
+  return (
+    <div className="clients-carousel">
+      {rows.map((row) => (
+        <ClientLogoCarouselRow
+          key={row.label}
+          entries={row.entries}
+          label={row.label}
+          direction={row.direction}
+        />
+      ))}
+    </div>
+  );
+}
 
 function ClientsHero({ category, heading, subtitle, source, eyebrow }) {
   const activeIndex = category ? clients.findIndex((item) => item.slug === category.slug) : -1;
@@ -70,7 +238,7 @@ function ClientCategory({ category }) {
       />
 
       <section className="clients-content clients-container" aria-label={`${category.label} details`}>
-        <div className="clients-stats" aria-label={`${category.label} highlights`}>
+        <div className="clients-stats stat-card-grid" aria-label={`${category.label} highlights`}>
           {category.stats.map((stat) => (
             <article className="clients-stat-card" key={stat.label}>
               {stat.value && <strong>{stat.value}</strong>}
@@ -87,24 +255,7 @@ function ClientCategory({ category }) {
           <span>{category.entries.length} entries</span>
         </div>
 
-        <div className="clients-grid">
-          {category.entries.map((entry) => (
-            <article className="clients-card" key={`${entry.rank}-${entry.name}`}>
-              {entry.logo && (
-                <div className="clients-card-logos">
-                  {(Array.isArray(entry.logo) ? entry.logo : [entry.logo]).map((logo) => (
-                    <img className="clients-card-logo" key={logo} src={logo} alt="" loading="lazy" decoding="async" />
-                  ))}
-                </div>
-              )}
-              <div className="clients-card-copy">
-                <h3>{entry.name}</h3>
-                {entry.location && <p className="clients-location">{entry.location}</p>}
-                {entry.detail && <p className="clients-detail">{entry.detail}</p>}
-              </div>
-            </article>
-          ))}
-        </div>
+        <ClientLogoCarousel category={category} />
 
         {category.guide && (
           <aside className="clients-guide">
