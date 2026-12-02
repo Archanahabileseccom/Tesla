@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 const OUTLOOK_COMPOSE_URL =
-  "https://outlook.office.com/mail/deeplink/compose?to=archanaaiswarya76%40gmail.com";
-const CONTACT_EMAIL = "archanaaiswarya76@gmail.com";
+  "https://outlook.office.com/mail/deeplink/compose?to=gsnnaren%40gmail.com";
+const CONTACT_EMAIL = "gsnnaren@gmail.com";
 const OUTLOOK_DRAFT_MESSAGE =
   "Your enquiry is ready in Outlook. Review the email and click Send to submit it.";
 const OFFICE_MAPS_URL =
@@ -242,10 +242,7 @@ function Contact() {
                 Share Your Brief
               </h3>
 
-              <a
-                href="#contact-form"
-                className="contact-info-link"
-              >
+              <a href="#contact-form" className="contact-info-link">
                 Use the contact form
                 <span>↓</span>
               </a>
